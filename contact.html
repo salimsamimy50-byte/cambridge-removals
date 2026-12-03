@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Cambridge Reliable House Removals</title>
+  <meta name="description" content="Contact Cambridge Reliable House Removals to discuss your move in Cambridge and the surrounding areas.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+      align-items: start;
+      gap: 30px;
+    }
+
+    .contact-form .form-field {
+      margin-bottom: 18px;
+    }
+
+    .contact-form label {
+      display: block;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid #bdc9d4;
+      border-radius: 5px;
+      color: var(--dark);
+      font: inherit;
+      padding: 11px 12px;
+    }
+
+    .contact-form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);
+      outline: 2px solid rgba(29,82,125,0.2);
+    }
+
+    .form-notice {
+      background: var(--light);
+      border-left: 3px solid var(--gold);
+      color: var(--dark);
+      font-size: 14px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+    }
+
+    .contact-form button:disabled {
+      background: #dce3e9;
+      color: #526373;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .contact-details h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .contact-details h3 {
+      font-size: 16px;
+      margin: 18px 0 5px;
+    }
+
+    .contact-details p {
+      color: var(--grey);
+    }
+
+    @media (max-width: 700px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Cambridge Reliable House Removals</a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+      <label class="nav-toggle-label" for="nav-toggle">
+        <span>Menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="areas.html">Areas We Cover</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="quote.html" class="btn btn-primary header-btn">Get a Free Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-text">
+        <h1>Contact Us</h1>
+        <p>
+          We would be happy to hear from you. Tell us a little about your move
+          or get in touch with any questions, and we will discuss how we can help.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-grey">
+      <div class="container contact-layout">
+        <form class="card contact-form" aria-describedby="contact-form-notice">
+          <h2>Send Us a Message</h2>
+          <p class="form-notice" id="contact-form-notice">
+            This form is not connected to a form service and cannot send messages
+            yet. It must be connected and configured before submissions can be received.
+          </p>
+
+          <div class="form-field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email-address">Email address</label>
+            <input id="email-address" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phone-number">Phone number</label>
+            <input id="phone-number" name="phone" type="tel" autocomplete="tel">
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit" disabled>Form service setup required</button>
+        </form>
+
+        <aside class="card contact-details">
+          <h2>Get in Touch</h2>
+          <p>We welcome your questions and look forward to hearing about your move.</p>
+
+          <h3>Phone</h3>
+          <p>[PHONE NUMBER TO BE ADDED]</p>
+
+          <h3>Email</h3>
+          <p>[EMAIL ADDRESS TO BE ADDED]</p>
+
+          <h3>Service location</h3>
+          <p>Cambridge and surrounding areas.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>Planning a Move?</h2>
+        <p>Request a free quote and tell us what you need help with.</p>
+        <a href="quote.html" class="btn btn-primary">Request a Free Quote</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-column">
+        <h3>Cambridge Reliable House Removals</h3>
+        <p>House removals in Cambridge and the surrounding area.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="areas.html">Areas We Cover</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="quote.html">Free Quote</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li>Phone: [PLACEHOLDER: YOUR PHONE NUMBER]</li>
+          <li>Email: [PLACEHOLDER: YOUR EMAIL ADDRESS]</li>
+          <li>Address / service area: [PLACEHOLDER: YOUR BUSINESS ADDRESS OR SERVICE AREA]</li>
+          <li>Opening hours: [PLACEHOLDER: YOUR OPENING HOURS]</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Cambridge Reliable House Removals. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

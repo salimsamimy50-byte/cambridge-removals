@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Free Quote | Cambridge Reliable House Removals</title>
+  <meta name="description" content="Tell Cambridge Reliable House Removals about your upcoming move and the services you need. Request a free quote in Cambridge and surrounding areas.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quote-form {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .quote-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .form-field {
+      min-width: 0;
+    }
+
+    .form-field.full-width,
+    .quote-form fieldset,
+    .quote-form .form-notice {
+      grid-column: 1 / -1;
+    }
+
+    .quote-form label,
+    .quote-form legend {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .quote-form .form-field > label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .quote-form input:not([type="checkbox"]),
+    .quote-form select,
+    .quote-form textarea {
+      width: 100%;
+      border: 1px solid #bdc9d4;
+      border-radius: 5px;
+      color: var(--dark);
+      font: inherit;
+      padding: 11px 12px;
+    }
+
+    .quote-form textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .quote-form input:focus,
+    .quote-form select:focus,
+    .quote-form textarea:focus {
+      border-color: var(--blue);
+      outline: 2px solid rgba(29,82,125,0.2);
+    }
+
+    .quote-form fieldset {
+      border: 1px solid #bdc9d4;
+      border-radius: 7px;
+      padding: 16px;
+    }
+
+    .service-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+      margin-top: 12px;
+    }
+
+    .service-option {
+      align-items: center;
+      display: flex;
+      gap: 9px;
+    }
+
+    .service-option input {
+      accent-color: var(--gold);
+    }
+
+    .form-hint {
+      color: var(--grey);
+      display: block;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .form-notice {
+      background: var(--light);
+      border-left: 3px solid var(--gold);
+      color: var(--dark);
+      font-size: 14px;
+      margin: 0;
+      padding: 12px 14px;
+    }
+
+    .quote-submit:disabled {
+      background: var(--gold);
+      color: var(--navy);
+      cursor: not-allowed;
+      opacity: 0.65;
+      transform: none;
+    }
+
+    @media (max-width: 700px) {
+      .quote-form-grid,
+      .service-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Cambridge Reliable House Removals</a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+      <label class="nav-toggle-label" for="nav-toggle">
+        <span>Menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="areas.html">Areas We Cover</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="quote.html" class="btn btn-primary header-btn" aria-current="page">Get a Free Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-text">
+        <h1>Request a Free Quote</h1>
+        <p>
+          Share a few details about your move and the services you need. We can
+          then discuss your requirements and the next steps with you.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-grey">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Tell Us About Your Move</h2>
+          <p>Complete the details below to help us understand what you are planning.</p>
+        </div>
+
+        <form class="card quote-form" aria-describedby="quote-form-notice">
+          <div class="quote-form-grid">
+            <div class="form-field">
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="email-address">Email address</label>
+              <input id="email-address" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-field">
+              <label for="phone-number">Phone number</label>
+              <input id="phone-number" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+
+            <div class="form-field">
+              <label for="moving-date">Preferred moving date</label>
+              <input id="moving-date" name="moving-date" type="date">
+            </div>
+
+            <div class="form-field">
+              <label for="collection-address">Current collection address</label>
+              <input id="collection-address" name="collection-address" type="text" autocomplete="street-address" required>
+            </div>
+
+            <div class="form-field">
+              <label for="delivery-address">New delivery address</label>
+              <input id="delivery-address" name="delivery-address" type="text" required>
+            </div>
+
+            <div class="form-field">
+              <label for="property-type">Type of property</label>
+              <select id="property-type" name="property-type" required>
+                <option value="">Select a property type</option>
+                <option value="house">House</option>
+                <option value="flat">Flat</option>
+                <option value="apartment">Apartment</option>
+                <option value="office">Office</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="bedrooms">Number of bedrooms</label>
+              <input id="bedrooms" name="bedrooms" type="number" min="0" step="1" inputmode="numeric">
+              <span class="form-hint">Optional; leave blank if not applicable.</span>
+            </div>
+
+            <fieldset>
+              <legend>Services required</legend>
+              <div class="service-options">
+                <label class="service-option"><input type="checkbox" name="services" value="house-removals"> House removals</label>
+                <label class="service-option"><input type="checkbox" name="services" value="packing"> Packing</label>
+                <label class="service-option"><input type="checkbox" name="services" value="furniture-collection"> Furniture collection</label>
+                <label class="service-option"><input type="checkbox" name="services" value="office-removals"> Office removals</label>
+                <label class="service-option"><input type="checkbox" name="services" value="other"> Other</label>
+              </div>
+            </fieldset>
+
+            <div class="form-field full-width">
+              <label for="additional-information">Additional information about the move</label>
+              <textarea id="additional-information" name="additional-information"></textarea>
+            </div>
+
+            <p class="form-notice" id="quote-form-notice">
+              This form is not connected to a form service and cannot send enquiries yet.
+              It must be connected and configured before you can submit a request.
+            </p>
+
+            <div class="full-width">
+              <button class="btn btn-primary quote-submit" type="submit" disabled>Submit Quote Request</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container section-heading">
+        <h2>We’re Here to Help</h2>
+        <p>
+          Every move is different. The more you can tell us about your plans,
+          the easier it is to discuss the help that may suit your requirements.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-column">
+        <h3>Cambridge Reliable House Removals</h3>
+        <p>House removals in Cambridge and the surrounding area.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="areas.html">Areas We Cover</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="quote.html">Free Quote</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li>Phone: [PLACEHOLDER: YOUR PHONE NUMBER]</li>
+          <li>Email: [PLACEHOLDER: YOUR EMAIL ADDRESS]</li>
+          <li>Address / service area: [PLACEHOLDER: YOUR BUSINESS ADDRESS OR SERVICE AREA]</li>
+          <li>Opening hours: [PLACEHOLDER: YOUR OPENING HOURS]</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Cambridge Reliable House Removals. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
