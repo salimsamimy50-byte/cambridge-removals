@@ -1,0 +1,23 @@
+
+name = "cambridge-removals-api"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+
+[vars]
+COMPANY_BASE_POSTCODE = "CB22 3EB"
+
+# Your GitHub Pages website origin
+ALLOWED_ORIGIN = "https://salimsamimy50-byte.github.io"
+
+# Keep disabled until FreeRoute's response format and units are verified
+FREEROUTE_RESPONSE_SCHEMA_VERIFIED = "false"
+
+[[ratelimits]]
+name = "QUOTE_RATE_LIMITER"
+
+# Temporary namespace ID. We must confirm it is unique in your Cloudflare account.
+namespace_id = "20261203"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

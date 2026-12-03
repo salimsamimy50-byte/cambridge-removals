@@ -10,116 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .quote-form {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .quote-form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .form-field {
-      min-width: 0;
-    }
-
-    .form-field.full-width,
-    .quote-form fieldset,
-    .quote-form .form-notice {
-      grid-column: 1 / -1;
-    }
-
-    .quote-form label,
-    .quote-form legend {
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    .quote-form .form-field > label {
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .quote-form input:not([type="checkbox"]),
-    .quote-form select,
-    .quote-form textarea {
-      width: 100%;
-      border: 1px solid #bdc9d4;
-      border-radius: 5px;
-      color: var(--dark);
-      font: inherit;
-      padding: 11px 12px;
-    }
-
-    .quote-form textarea {
-      min-height: 150px;
-      resize: vertical;
-    }
-
-    .quote-form input:focus,
-    .quote-form select:focus,
-    .quote-form textarea:focus {
-      border-color: var(--blue);
-      outline: 2px solid rgba(29,82,125,0.2);
-    }
-
-    .quote-form fieldset {
-      border: 1px solid #bdc9d4;
-      border-radius: 7px;
-      padding: 16px;
-    }
-
-    .service-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 20px;
-      margin-top: 12px;
-    }
-
-    .service-option {
-      align-items: center;
-      display: flex;
-      gap: 9px;
-    }
-
-    .service-option input {
-      accent-color: var(--gold);
-    }
-
-    .form-hint {
-      color: var(--grey);
-      display: block;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
-    .form-notice {
-      background: var(--light);
-      border-left: 3px solid var(--gold);
-      color: var(--dark);
-      font-size: 14px;
-      margin: 0;
-      padding: 12px 14px;
-    }
-
-    .quote-submit:disabled {
-      background: var(--gold);
-      color: var(--navy);
-      cursor: not-allowed;
-      opacity: 0.65;
-      transform: none;
-    }
-
-    @media (max-width: 700px) {
-      .quote-form-grid,
-      .service-options {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -164,84 +54,283 @@
       <div class="container">
         <div class="section-heading">
           <h2>Tell Us About Your Move</h2>
-          <p>Complete the details below to help us understand what you are planning.</p>
+          <p>Share your move details. We will review them and follow up with a confirmed quotation; sending this form does not book your move.</p>
         </div>
 
-        <form class="card quote-form" aria-describedby="quote-form-notice">
-          <div class="quote-form-grid">
-            <div class="form-field">
-              <label for="full-name">Full name</label>
-              <input id="full-name" name="name" type="text" autocomplete="name" required>
+        <form
+          class="card quote-form quote-wizard"
+          id="quote-wizard"
+          action="https://formsubmit.co/cambreliableremovals@gmail.com"
+          method="POST"
+          novalidate
+          aria-describedby="quote-form-notice"
+        >
+          <input type="hidden" name="_subject" value="New removal quotation request - Cambridge Reliable House Removals">
+          <input type="hidden" name="_template" value="table">
+          <input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <p class="form-notice" id="quote-form-notice">
+            FormSubmit may require us to verify this email address before it forwards the first enquiry.
+            No route, mileage, driving-time or automated price estimate is calculated here.
+          </p>
+
+          <ol class="quote-progress" aria-label="Quotation progress">
+            <li class="active" data-progress="1"><span>1</span><small>Details</small></li>
+            <li data-progress="2"><span>2</span><small>Property</small></li>
+            <li data-progress="3"><span>3</span><small>Items</small></li>
+            <li data-progress="4"><span>4</span><small>Services</small></li>
+            <li data-progress="5"><span>5</span><small>Summary</small></li>
+          </ol>
+
+          <p class="quote-step-status" id="quote-step-status" aria-live="polite">Step 1 of 5</p>
+
+          <section class="form-step active" data-step="1" aria-labelledby="details-title">
+            <div class="form-step-heading">
+              <span class="step-kicker">Your move</span>
+              <h3 id="details-title">Customer and moving details</h3>
+              <p>Tell us how to contact you and where you are moving.</p>
             </div>
 
-            <div class="form-field">
-              <label for="email-address">Email address</label>
-              <input id="email-address" name="email" type="email" autocomplete="email" required>
-            </div>
-
-            <div class="form-field">
-              <label for="phone-number">Phone number</label>
-              <input id="phone-number" name="phone" type="tel" autocomplete="tel" required>
-            </div>
-
-            <div class="form-field">
-              <label for="moving-date">Preferred moving date</label>
-              <input id="moving-date" name="moving-date" type="date">
-            </div>
-
-            <div class="form-field">
-              <label for="collection-address">Current collection address</label>
-              <input id="collection-address" name="collection-address" type="text" autocomplete="street-address" required>
-            </div>
-
-            <div class="form-field">
-              <label for="delivery-address">New delivery address</label>
-              <input id="delivery-address" name="delivery-address" type="text" required>
-            </div>
-
-            <div class="form-field">
-              <label for="property-type">Type of property</label>
-              <select id="property-type" name="property-type" required>
-                <option value="">Select a property type</option>
-                <option value="house">House</option>
-                <option value="flat">Flat</option>
-                <option value="apartment">Apartment</option>
-                <option value="office">Office</option>
-              </select>
-            </div>
-
-            <div class="form-field">
-              <label for="bedrooms">Number of bedrooms</label>
-              <input id="bedrooms" name="bedrooms" type="number" min="0" step="1" inputmode="numeric">
-              <span class="form-hint">Optional; leave blank if not applicable.</span>
-            </div>
-
-            <fieldset>
-              <legend>Services required</legend>
-              <div class="service-options">
-                <label class="service-option"><input type="checkbox" name="services" value="house-removals"> House removals</label>
-                <label class="service-option"><input type="checkbox" name="services" value="packing"> Packing</label>
-                <label class="service-option"><input type="checkbox" name="services" value="furniture-collection"> Furniture collection</label>
-                <label class="service-option"><input type="checkbox" name="services" value="office-removals"> Office removals</label>
-                <label class="service-option"><input type="checkbox" name="services" value="other"> Other</label>
+            <div class="quote-form-grid">
+              <div class="form-field">
+                <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="full-name" name="name" type="text" autocomplete="name" required>
               </div>
+              <div class="form-field">
+                <label for="email-address">Email address <span aria-hidden="true">*</span></label>
+                <input id="email-address" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label for="phone-number">Phone number <span aria-hidden="true">*</span></label>
+                <input id="phone-number" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+              <div class="form-field">
+                <label for="moving-date">Preferred moving date <span aria-hidden="true">*</span></label>
+                <input id="moving-date" name="moving-date" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="collection-address">Collection street address <span aria-hidden="true">*</span></label>
+                <input id="collection-address" name="collection-address" type="text" autocomplete="street-address" maxlength="160" required>
+              </div>
+              <div class="form-field">
+                <label for="collection-postcode">Collection postcode <span aria-hidden="true">*</span></label>
+                <input id="collection-postcode" name="collection-postcode" type="text" autocomplete="postal-code" required>
+              </div>
+              <div class="form-field">
+                <label for="delivery-address">Delivery street address <span aria-hidden="true">*</span></label>
+                <input id="delivery-address" name="delivery-address" type="text" autocomplete="street-address" maxlength="160" required>
+              </div>
+              <div class="form-field">
+                <label for="delivery-postcode">Delivery postcode <span aria-hidden="true">*</span></label>
+                <input id="delivery-postcode" name="delivery-postcode" type="text" autocomplete="postal-code" required>
+              </div>
+              <p class="form-hint full-width">Please include the full collection and delivery addresses. These details are reviewed manually; the form does not look up routes or calculate mileage.</p>
+            </div>
+          </section>
+
+          <section class="form-step" data-step="2" aria-labelledby="property-title">
+            <div class="form-step-heading">
+              <span class="step-kicker">Property</span>
+              <h3 id="property-title">Collection and delivery access</h3>
+              <p>Include any details that may affect loading, unloading or transport.</p>
+            </div>
+
+            <div class="quote-form-grid">
+              <div class="form-field">
+                <label for="property-type">Type of property <span aria-hidden="true">*</span></label>
+                <select id="property-type" name="property-type" required>
+                  <option value="">Select a property type</option>
+                  <option value="House">House</option>
+                  <option value="Flat">Flat</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Office">Office</option>
+                  <option value="Student accommodation">Student accommodation</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="bedrooms">Number of bedrooms <span aria-hidden="true">*</span></label>
+                <input id="bedrooms" name="bedrooms" type="number" min="0" max="20" step="1" inputmode="numeric" required>
+              </div>
+              <div class="form-field">
+                <label for="property-size">Approximate property size <span aria-hidden="true">*</span></label>
+                <select id="property-size" name="property-size" required>
+                  <option value="">Select an approximate size</option>
+                  <option value="Small / 1 bedroom or less">Small / 1 bedroom or less</option>
+                  <option value="Medium / 2 to 3 bedrooms">Medium / 2 to 3 bedrooms</option>
+                  <option value="Large / 4 to 5 bedrooms">Large / 4 to 5 bedrooms</option>
+                  <option value="Very large / 6 bedrooms or more">Very large / 6 bedrooms or more</option>
+                  <option value="Unsure">Unsure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="parking-access">Parking and loading access</label>
+                <textarea id="parking-access" name="parking-access" placeholder="For example: driveway, permitted street, rear entrance or restrictions"></textarea>
+              </div>
+              <fieldset class="full-width access-options">
+                <legend>Collection access</legend>
+                <div class="quote-form-grid access-grid">
+                  <div class="form-field">
+                    <label for="collection-floor">Floor</label>
+                    <input id="collection-floor" name="collection-floor" type="number" min="0" max="30" step="1" inputmode="numeric" placeholder="Ground floor = 0">
+                  </div>
+                  <div class="form-field">
+                    <label for="collection-stairs">Stairs</label>
+                    <select id="collection-stairs" name="collection-stairs">
+                      <option value="No stairs">No stairs</option>
+                      <option value="A few stairs">A few stairs</option>
+                      <option value="Several flights">Several flights</option>
+                      <option value="Unsure">Unsure</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="collection-lift">Lift</label>
+                    <select id="collection-lift" name="collection-lift">
+                      <option value="No lift">No lift</option>
+                      <option value="Lift available">Lift available</option>
+                      <option value="Lift size is uncertain">Lift size is uncertain</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="full-width access-options">
+                <legend>Delivery access</legend>
+                <div class="quote-form-grid access-grid">
+                  <div class="form-field">
+                    <label for="delivery-floor">Floor</label>
+                    <input id="delivery-floor" name="delivery-floor" type="number" min="0" max="30" step="1" inputmode="numeric" placeholder="Ground floor = 0">
+                  </div>
+                  <div class="form-field">
+                    <label for="delivery-stairs">Stairs</label>
+                    <select id="delivery-stairs" name="delivery-stairs">
+                      <option value="No stairs">No stairs</option>
+                      <option value="A few stairs">A few stairs</option>
+                      <option value="Several flights">Several flights</option>
+                      <option value="Unsure">Unsure</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="delivery-lift">Lift</label>
+                    <select id="delivery-lift" name="delivery-lift">
+                      <option value="No lift">No lift</option>
+                      <option value="Lift available">Lift available</option>
+                      <option value="Lift size is uncertain">Lift size is uncertain</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="form-step" data-step="3" aria-labelledby="items-title">
+            <div class="form-step-heading">
+              <span class="step-kicker">Inventory</span>
+              <h3 id="items-title">Furniture and household items</h3>
+              <p>Enter a quantity for each item you need us to move. Leave other items at zero.</p>
+            </div>
+
+            <div class="item-grid">
+              <label class="item-row"><span>Sofa / sofa bed</span><input type="number" name="item-sofa" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Armchair</span><input type="number" name="item-armchair" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Dining table</span><input type="number" name="item-dining-table" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Dining chair</span><input type="number" name="item-dining-chair" min="0" max="40" step="1" value="0"></label>
+              <label class="item-row"><span>Double / king bed</span><input type="number" name="item-double-bed" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Single bed</span><input type="number" name="item-single-bed" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Wardrobe</span><input type="number" name="item-wardrobe" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Chest of drawers</span><input type="number" name="item-chest" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Bedside cabinet</span><input type="number" name="item-bedside" min="0" max="30" step="1" value="0"></label>
+              <label class="item-row"><span>Bookcase / shelving</span><input type="number" name="item-bookcase" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Desk / office table</span><input type="number" name="item-desk" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Office chair</span><input type="number" name="item-office-chair" min="0" max="40" step="1" value="0"></label>
+              <label class="item-row"><span>Television</span><input type="number" name="item-tv" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Fridge / freezer</span><input type="number" name="item-fridge" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Washing machine / dryer</span><input type="number" name="item-washing" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Dishwasher</span><input type="number" name="item-dishwasher" min="0" max="20" step="1" value="0"></label>
+              <label class="item-row"><span>Standard moving box</span><input type="number" name="item-box" min="0" max="200" step="1" value="0"></label>
+              <label class="item-row"><span>Large or fragile item</span><input type="number" name="item-large" min="0" max="40" step="1" value="0"></label>
+            </div>
+
+            <div class="form-field full-width item-notes">
+              <label for="other-items">Other items</label>
+              <textarea id="other-items" name="other-items" placeholder="Please list pianos, garden items, antiques or any large and unusual items."></textarea>
+            </div>
+            <p class="field-error" id="items-error" role="alert" hidden>Please enter at least one item or describe what needs moving in “Other items”.</p>
+          </section>
+
+          <section class="form-step" data-step="4" aria-labelledby="services-title">
+            <div class="form-step-heading">
+              <span class="step-kicker">Extra help</span>
+              <h3 id="services-title">Additional services</h3>
+              <p>Select any extra help you may need on moving day.</p>
+            </div>
+
+            <fieldset class="service-check-grid">
+              <legend>Choose the services you need</legend>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Packing assistance"><span><strong>Packing assistance</strong><small>Help packing belongings before or during the move.</small></span></label>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Packing materials"><span><strong>Packing materials</strong><small>Charged separately; the cost will be confirmed in your quotation.</small></span></label>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Furniture dismantling"><span><strong>Dismantling</strong><small>Disassembly of suitable furniture.</small></span></label>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Furniture reassembly"><span><strong>Reassembly</strong><small>Reassembly at the delivery address.</small></span></label>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Furniture collection"><span><strong>Furniture collection</strong><small>Collection and delivery of individual pieces.</small></span></label>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Storage assistance"><span><strong>Storage assistance</strong><small>Help discussing storage requirements.</small></span></label>
+              <label class="service-check"><input type="checkbox" name="additional-services" value="Additional mover"><span><strong>Additional mover</strong><small>Request an additional mover; availability and cost will be confirmed.</small></span></label>
             </fieldset>
 
-            <div class="form-field full-width">
-              <label for="additional-information">Additional information about the move</label>
-              <textarea id="additional-information" name="additional-information"></textarea>
+            <div class="form-field full-width additional-notes">
+              <label for="additional-information">Additional information</label>
+              <textarea id="additional-information" name="additional-information" placeholder="Add access restrictions, fragile items, pets, parking permits or anything else we should discuss."></textarea>
+            </div>
+          </section>
+
+          <section class="form-step" data-step="5" aria-labelledby="summary-title">
+            <div class="form-step-heading">
+              <span class="step-kicker">Review</span>
+              <h3 id="summary-title">Your quotation summary</h3>
+              <p>Check that your details are correct, then send your quotation enquiry. This is not a booking.</p>
             </div>
 
-            <p class="form-notice" id="quote-form-notice">
-              This form is not connected to a form service and cannot send enquiries yet.
-              It must be connected and configured before you can submit a request.
-            </p>
-
-            <div class="full-width">
-              <button class="btn btn-primary quote-submit" type="submit" disabled>Submit Quote Request</button>
+            <div class="quote-summary-layout">
+              <div class="quote-summary" id="quote-summary"></div>
+              <aside class="quote-estimate quote-next-step">
+                <span class="estimate-label">Next step</span>
+                <strong>We will review your move</strong>
+                <p>
+                  We will review your addresses, access, inventory and requested
+                  services, then contact you with a confirmed quotation. No
+                  mileage, travel time or price is calculated by this form.
+                </p>
+                <p>Packing materials are charged separately. The business is not currently VAT registered, so no VAT is added.</p>
+                <button class="btn btn-primary quote-submit" id="quote-submit" type="submit">Send quotation enquiry</button>
+                <p class="submission-status" id="quote-submit-status" role="status" aria-live="polite"></p>
+                <div class="submission-error" id="quote-submit-error" role="alert" tabindex="-1" hidden>
+                  <p>
+                    We could not confirm that your enquiry was sent. Your details
+                    remain in the form. Please email
+                    <a href="mailto:cambreliableremovals@gmail.com">cambreliableremovals@gmail.com</a>
+                    directly so your request is not lost.
+                  </p>
+                </div>
+              </aside>
             </div>
+          </section>
+
+          <div class="quote-wizard-actions">
+            <button class="btn btn-back" type="button" id="quote-back" hidden>Back</button>
+            <button class="btn btn-primary" type="button" id="quote-next">Continue</button>
           </div>
         </form>
+
+        <div class="submission-result submission-success" id="quote-submit-success" role="status" tabindex="-1" hidden>
+          <h2>Thank you for your quotation enquiry</h2>
+          <p>
+            The form service accepted your submission. We will review your move
+            details and contact you with a confirmed quotation. This is not a
+            booking or a fixed-price confirmation.
+          </p>
+          <p>
+            If you do not hear from us, email
+            <a href="mailto:cambreliableremovals@gmail.com">cambreliableremovals@gmail.com</a>.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -280,10 +369,8 @@
       <div class="footer-column">
         <h3>Contact</h3>
         <ul class="footer-contact">
-          <li>Phone: [PLACEHOLDER: YOUR PHONE NUMBER]</li>
-          <li>Email: [PLACEHOLDER: YOUR EMAIL ADDRESS]</li>
-          <li>Address / service area: [PLACEHOLDER: YOUR BUSINESS ADDRESS OR SERVICE AREA]</li>
-          <li>Opening hours: [PLACEHOLDER: YOUR OPENING HOURS]</li>
+          <li>Email: <a href="mailto:cambreliableremovals@gmail.com">cambreliableremovals@gmail.com</a></li>
+          <li>Service area: Cambridgeshire and surrounding counties</li>
         </ul>
       </div>
     </div>
@@ -294,5 +381,8 @@
       </div>
     </div>
   </footer>
+  <script src="js/pricing-config.js" defer></script>
+  <script src="js/form-submit.js" defer></script>
+  <script src="js/quote-form.js" defer></script>
 </body>
 </html>
